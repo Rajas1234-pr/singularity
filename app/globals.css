@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Atkinson Hyperlegible', 'Atkinson Hyperlegible Fallback', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
+  --color-ready: var(--ready);
+  --color-ready-foreground: var(--ready-foreground);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Blue and white theme. Red is reserved for urgent states. */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #f5f7fb;
+  --foreground: #17233f;
+  --card: #ffffff;
+  --card-foreground: #17233f;
+  --popover: #ffffff;
+  --popover-foreground: #17233f;
+  --primary: #2444a0;
+  --primary-foreground: #ffffff;
+  --secondary: #1b2a57;
+  --secondary-foreground: #ffffff;
+  --muted: #eaf0fd;
+  --muted-foreground: #566583;
+  --accent: #eaf0fd;
+  --accent-foreground: #2444a0;
+  --ready: #2f7350;
+  --ready-foreground: #ffffff;
+  --destructive: #b9343f;
+  --destructive-foreground: #ffffff;
+  --border: #e0e6f0;
+  --input: #c5cfe2;
+  --ring: #1457d9;
+  --chart-1: #b9343f;
+  --chart-2: #1d7a46;
+  --chart-3: #4a5b78;
+  --chart-4: #1457d9;
+  --chart-5: #cddcf5;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0f2244;
+  --sidebar-primary: #1457d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf1fd;
+  --sidebar-accent-foreground: #0f2244;
+  --sidebar-border: #e0e6f0;
+  --sidebar-ring: #1457d9;
+}
+
+.dark {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --background: #0a1428;
+  --foreground: #eaf1ff;
+  --card: #11203d;
+  --card-foreground: #eaf1ff;
+  --popover: #11203d;
+  --popover-foreground: #eaf1ff;
+  --primary: #7fabff;
+  --primary-foreground: #06163a;
+  --secondary: #c3d8ff;
+  --secondary-foreground: #0a1f4a;
+  --muted: #182b4f;
+  --muted-foreground: #a7b9dc;
+  --accent: #182b4f;
+  --accent-foreground: #eaf1ff;
+  --ready: #6fd394;
+  --ready-foreground: #06230f;
+  --destructive: #ff8a80;
+  --destructive-foreground: #2b0503;
+  --border: #27406e;
+  --input: #3b588c;
+  --ring: #7fabff;
+  --chart-1: #ff8a80;
+  --chart-2: #6fd394;
+  --chart-3: #a7b9dc;
+  --chart-4: #7fabff;
+  --chart-5: #27406e;
+  --sidebar: #11203d;
+  --sidebar-foreground: #eaf1ff;
+  --sidebar-primary: #7fabff;
+  --sidebar-primary-foreground: #06163a;
+  --sidebar-accent: #182b4f;
+  --sidebar-accent-foreground: #eaf1ff;
+  --sidebar-border: #27406e;
+  --sidebar-ring: #7fabff;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* Hatched surface marks SIMULATED data. */
+.sim-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--muted-foreground) 14%, transparent) 0 2px,
+    transparent 2px 7px
+  );
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--muted);
+}
+
+button, select, summary { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
